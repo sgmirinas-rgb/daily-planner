@@ -882,7 +882,7 @@ export default function App() {
 
   const dayTodos = (todosByDate[selectedKey] || [])
     .map((t, i) => ({ t, i }))
-    .sort((a, b) => (a.t.order ?? a.i) - (b.t.order ?? b.i))
+    .sort((a, b) => (a.t.completed ? 1 : 0) - (b.t.completed ? 1 : 0) || (a.t.order ?? a.i) - (b.t.order ?? b.i))
     .map(x => x.t);
 
   function addCategory(name, color) { updateData(d => ({ ...d, categories: [...d.categories, { id: uid(), name, color }] })); }
